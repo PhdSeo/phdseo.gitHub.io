@@ -6,6 +6,38 @@
     <description>AI/AX 및 AX-GRC 관련 생각과 소식을 기록하는 Dr.S(서성웅) AX 게시판</description>
     <language>ko</language>
     <item>
+      <title>&apos;AX-GRC&apos;는 아직 몇 개 남지 않은 인간의 관리 영역. &apos;기술&apos; 역량이 아닌 &apos;경험&apos; 역량이 필요한 영역!</title>
+      <link>https://phdseo.github.io/posts/pydqTbsy7nE1krqqHF0D.html</link>
+      <guid isPermaLink="true">https://phdseo.github.io/posts/pydqTbsy7nE1krqqHF0D.html</guid>
+      <pubDate>Thu, 03 Dec 2026 05:52:44 GMT</pubDate>
+      <description>이미 우리는 단순 구현 중심의 기술 역량(Execution Capability)이 범용 AI에 의해 상품화되고, 맥락과 판단 중심의 경험 역량(Experiential Capability)이 핵심 경쟁력으로 자리 잡은 시대에 진입했습니다. 그리고 이 경험을 구조화된 Dr.S와 같은 전문 파트너와 함께 전환하여 시스템에 내재화 할 수 없습니다.
+
+1. 기술 역량에서 경험 역량으로의 패러다임 전이 메커니즘
+AI 엔지니어링과 산업 현장에서 기술과 경험의 가치가 역전된 원인은 세 가지 구조적 변화로 요약됩니다.
+
+-구현의 한계비용 제로화와 문제 정의의 희소성
+추론 모델(Reasoning Models)과 자율형 코딩 에이전트의 발전으로, 명확한 명세만 주어지면 코드를 작성하거나 시스템을 구축하는 비용은 0에 수렴하고 있습니다. 이제 엔지니어의 가치는 문법을 외워 구현하는 능력이 아니라, 무엇을 왜 해결해야 하는지 정의하는 문제 설정 능력과 AI가 생성한 수만 줄의 결과물 중 치명적인 결함을 직관적으로 찾아내는 검증(Verification) 역량에서 나옵니다.
+
+-형식지의 고갈과 암묵지의 가치 폭등
+논문, 교과서, 오픈소스 코드, 웹 문서로 공개된 형식지(Explicit Knowledge)는 이미 파운데이션 모델의 사전학습 데이터에 모두 흡수되었습니다. 결국 모델 간의 변별력을 만드는 유일한 자원은 매뉴얼에 적히지 않은 현장의 시행착오, 예외 상황(Edge Case) 대처법, 조직 특유의 의사결정 맥락이라는 암묵지(Tacit Knowledge)입니다.
+
+-기술 역량의 차원 이동
+기술 역량이 불필요해진 것이 아니라 그 본질이 바뀌었습니다. 과거의 기술 역량이 직접 벽돌을 쌓는 능력이었다면, 현재의 기술 역량은 자신의 도메인 경험을 AI가 검색하고 추론할 수 있는 데이터 파이프라인과 평가 기준(Eval Harness)으로 변환하는 아키텍처 설계 역량을 의미합니다.
+
+2. 경험의 DB화가 독점을 결정짓는 이유와 학술적 예외 조건
+개인의 머릿속에만 머무는 경험은 시간이 지나면 망각되고 인력 이탈 시 증발하며 동시 확장이 불가능합니다. 반면 경험을 DB화하면 데이터 플라이휠(Data Flywheel)이 가동되면서 독점적 해자(Moat)가 형성됩니다.
+
+-독점이 가속화되는 세 가지 경로
+사후학습(Post-training)과 궤적 데이터의 독점
+최신 AI 성능 고도화의 핵심은 단순 텍스트 학습이 아니라, 특정 상황에서 어떤 행동을 취해 어떤 결과를 얻었는지에 대한 상태-행동-보상(State-Action-Reward) 궤적(Trajectory) 학습에 있습니다. 업무 과정의 의사결정 궤적을 DB로 축적한 기업은 자사 도메인에 최적화된 특화 에이전트를 계속 진화시키지만, 그렇지 못한 기업은 범용 모델의 평균적인 답변에만 의존하게 됩니다.
+
+-인적 병목 제거와 복제 가능성
+시니어 전문가 1명의 노하우가 활용 가능하게 되면, 수천 개의 AI 에이전트와 주니어 인력이 실시간으로 그 맥락을 호출하여 동일한 수준의 판단을 내릴 수 있습니다. 생산성의 격차가 선형적이 아니라 기하급수적으로 벌어지는 지점입니다.
+
+-실패 경로(Negative Trajectory)의 자산화
+일반적인 기업 문서는 성공한 최종 결과물만 기록합니다. 그러나 AI 에이전트가 현업에서 실수를 반복하지 않게 만들려면 과거에 어떤 시도를 했고 왜 실패했는가에 대한 오답 노트가 필수적입니다. 이러한 다양한 유형의 AX 경험를 체계적으로 활용 가능할 수 있도록 전문 파트너 서비스를 제공할 수 있는 주체가 해당 산업의 표준을 독점하게 됩니다.</description>
+    </item>
+    <item>
       <title>Prompt Eng. --&gt; Context Eng. --&gt; Harness Eng. era</title>
       <link>https://phdseo.github.io/posts/pl2k3yvyp3Jqq9WasUsv.html</link>
       <guid isPermaLink="true">https://phdseo.github.io/posts/pl2k3yvyp3Jqq9WasUsv.html</guid>
