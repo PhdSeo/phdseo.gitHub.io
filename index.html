@@ -1536,7 +1536,7 @@
 
   <script type="module">
     import { initializeBoardEngagement } from "./assets/js/board-engagement.js";
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
       signInWithEmailAndPassword,
@@ -1567,7 +1567,7 @@
 
     const ADMIN_EMAIL = "dr.seobrad@gmail.com";
 
-    const app = initializeApp(firebaseConfig);
+    const app = getApps().find((item) => item.name === "[DEFAULT]") || initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 

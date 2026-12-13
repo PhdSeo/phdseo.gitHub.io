@@ -1,4 +1,5 @@
 import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   addDoc,
   collection,
@@ -22,9 +23,10 @@ const firebaseConfig = {
   messagingSenderId: "74834005419",
   appId: "1:74834005419:web:e7c43cda9028a08d0616ee"
 };
-const appName = "board-engagement";
-const app = getApps().find((item) => item.name === appName) || initializeApp(firebaseConfig, appName);
+const app = getApps().find((item) => item.name === "[DEFAULT]") || initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
+const ADMIN_EMAIL = "dr.seobrad@gmail.com";
 const fallbackVisitorIds = new Map();
 
 function addStyles() {
@@ -94,7 +96,7 @@ function setStatus(statusEl, message, isError = false) {
 function createWidgetMarkup() {
   return `
     <div class="board-engagement-summary">
-      <span>조회 <strong data-count="views">0</strong></span>
+      <span data-view-count hidden>조회 <strong data-count="views">0</strong></span>
       <button type="button" data-action="like" aria-pressed="false">♥ 좋아요 <strong data-count="likes">0</strong></button>
       <button type="button" data-action="comments" aria-expanded="false">댓글 <strong data-count="comments">0</strong></button>
     </div>
@@ -128,6 +130,7 @@ export function initializeBoardEngagement(widget, postId) {
   const commentsForm = widget.querySelector(".board-engagement-form");
   const commentsList = widget.querySelector(".board-comment-list");
   const statusEl = widget.querySelector(".board-engagement-status");
+  const viewCount = widget.querySelector("[data-view-count]");
   let unsubscribeComments = null;
   likeButton.disabled = true;
 
@@ -136,12 +139,21 @@ export function initializeBoardEngagement(widget, postId) {
     widget.querySelector(`[data-count="${type}"]`).textContent = snapshot.data().count.toLocaleString();
   };
 
+  onAuthStateChanged(auth, (user) => {
+    const isAdmin = Boolean(user && user.email === ADMIN_EMAIL);
+    viewCount.hidden = !isAdmin;
+    if (isAdmin) {
+      updateCount("views", viewsRef).catch((error) => {
+        setStatus(statusEl, `조회수를 불러오지 못했습니다: ${error.message}`, true);
+      });
+    }
+  });
+
   Promise.all([
-    updateCount("views", viewsRef),
     updateCount("likes", likesRef),
     updateCount("comments", commentsRef),
     getDoc(doc(likesRef, likeVisitorId))
-  ]).then(([, , , likeSnapshot]) => {
+  ]).then(([, , likeSnapshot]) => {
     if (likeSnapshot.exists()) {
       likeButton.classList.add("is-liked");
       likeButton.setAttribute("aria-pressed", "true");
@@ -158,7 +170,9 @@ export function initializeBoardEngagement(widget, postId) {
       setDoc(doc(viewsRef, viewVisitorId), { createdAt: serverTimestamp() })
         .then(() => {
           storeFlag(viewedKey);
-          return updateCount("views", viewsRef);
+          if (auth.currentUser && auth.currentUser.email === ADMIN_EMAIL) {
+            return updateCount("views", viewsRef);
+          }
         })
         .catch((error) => {
           setStatus(statusEl, `조회수를 기록하지 못했습니다: ${error.message}`, true);
