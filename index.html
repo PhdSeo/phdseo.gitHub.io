@@ -1527,6 +1527,7 @@
   </script>
 
   <script type="module">
+    import { initializeBoardEngagement } from "./assets/js/board-engagement.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
@@ -1874,6 +1875,7 @@
           <div class="board-meta"></div>
           <p></p>
           <div class="board-attachment-box"></div>
+          ${!inTrash ? '<div class="board-engagement" data-board-engagement></div>' : ""}
           ${admin && !inTrash ? `
             <div class="board-actions">
               <button type="button" class="board-edit">${t("board_edit_btn")}</button>
@@ -1902,6 +1904,13 @@
         const attachmentBox = el.querySelector(".board-attachment-box");
         titleLink.textContent = post.title || "";
         titleLink.href = `posts/${encodeURIComponent(docSnap.id)}.html`;
+        const engagementWidget = el.querySelector("[data-board-engagement]");
+        if (engagementWidget) {
+          engagementWidget.dataset.postId = docSnap.id;
+          if (targetPostId === docSnap.id) {
+            engagementWidget.dataset.trackView = "true";
+          }
+        }
         el.querySelector(".board-meta").textContent = inTrash
           ? `Dr.S. · ${date} · ${t("board_deleted_at_label")}: ${deletedDate}`
           : `Dr.S. · ${date}`;
@@ -2106,6 +2115,9 @@
           });
         }
         postsEl.appendChild(el); (() => { const postContentEl = el.querySelector("p"); const attachEl = el.querySelector(".board-attachment-box"); const hasAttachment = !!(attachEl && attachEl.children.length > 0); el.classList.add("is-collapsed"); const isOverflowing = !!(postContentEl && (postContentEl.scrollHeight > postContentEl.clientHeight + 2)); if (!isOverflowing && !hasAttachment) { el.classList.remove("is-collapsed"); return; } el.classList.add("is-collapsible"); if (el.classList.contains("is-highlighted")) { el.classList.remove("is-collapsed"); } const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "board-toggle-btn"; const updateToggleLabel = () => { const collapsed = el.classList.contains("is-collapsed"); toggleBtn.textContent = collapsed ? "더보기 ▼" : "접기 ▲"; toggleBtn.setAttribute("aria-expanded", String(!collapsed)); }; updateToggleLabel(); const toggleExpand = () => { el.classList.toggle("is-collapsed"); updateToggleLabel(); }; toggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleExpand(); }); el.addEventListener("click", (e) => { if (e.target.closest("a, button, input, textarea, select, label, .board-edit-form, .board-attachment-box")) return; if (window.getSelection && window.getSelection().toString().length > 0) return; toggleExpand(); }); const editFormEl = el.querySelector(".board-edit-form"); if (editFormEl) { el.insertBefore(toggleBtn, editFormEl); } else { el.appendChild(toggleBtn); } })();
+        if (engagementWidget) {
+          initializeBoardEngagement(engagementWidget, docSnap.id);
+        }
       });
 
       if (highlightedEl) {
