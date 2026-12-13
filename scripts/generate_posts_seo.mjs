@@ -205,11 +205,17 @@ function buildPostHtml(post) {
       <h1>${escapeHtml(title)}</h1>
       <div class="meta">Dr.S · ${escapeHtml(publishedDate)}</div>
       <div class="content">${escapeHtml(post.content || "")}</div>
+      <div class="board-engagement" data-board-engagement data-post-id="${escapeHtml(post.id)}" data-track-view="true"></div>
       <div class="cta-box">
         <a href="${SITE_URL}/?post=${encodeURIComponent(post.id)}#board">원본 게시판에서 첨부파일 및 전체 보기 →</a>
       </div>
     </article>
   </main>
+  <script type="module">
+    import { initializeBoardEngagement } from "../assets/js/board-engagement.js";
+    const widget = document.querySelector("[data-board-engagement]");
+    initializeBoardEngagement(widget, widget.dataset.postId);
+  </script>
 </body>
 </html>
 `;
@@ -225,6 +231,7 @@ function buildPostsIndexHtml(posts) {
         <h2><a href="${escapeHtml(url)}">${escapeHtml(post.title || "AX 게시판 글")}</a></h2>
         <div class="meta">Dr.S(서성웅)${dateStr ? ` · ${escapeHtml(dateStr)}` : ""}</div>
         <p>${escapeHtml(buildDescription(post.content))}</p>
+        <div class="board-engagement" data-board-engagement data-post-id="${escapeHtml(post.id)}"></div>
         <div class="cta-box"><a href="${escapeHtml(url)}">전체 글 보기 →</a></div>
       </article>`;
         })
@@ -320,6 +327,12 @@ function buildPostsIndexHtml(posts) {
     <p class="lead">Dr.S(서성웅)의 AX-GRC 및 AI 전략 아카이브</p>
 ${listItems}
   </main>
+  <script type="module">
+    import { initializeBoardEngagement } from "../assets/js/board-engagement.js";
+    document.querySelectorAll("[data-board-engagement]").forEach((widget) => {
+      initializeBoardEngagement(widget, widget.dataset.postId);
+    });
+  </script>
 </body>
 </html>
 `;
@@ -342,6 +355,7 @@ function buildStaticBoardPostsHtml(posts) {
             </div>
             <p>${escapeHtml(buildDescription(post.content))}</p>
             <div style="margin-top: 0.5rem;"><a href="${escapeHtml(url)}" style="color: var(--accent-2); font-size: 0.9rem; font-weight: 600;">자세히 보기 →</a></div>
+            <div class="board-engagement" data-board-engagement data-post-id="${escapeHtml(post.id)}"></div>
           </article>`;
   }).join("\n");
 }
