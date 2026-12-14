@@ -524,6 +524,32 @@
       max-width: 760px;
       margin: 0 auto;
     }
+    .board-pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      max-width: 760px;
+      margin: 1.5rem auto 0;
+    }
+    .board-pager button {
+      min-width: 2.4rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text, #e2e8f0);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .board-pager button:hover:not(:disabled) { border-color: var(--accent2, #38bdf8); }
+    .board-pager button.is-current {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent2, #38bdf8);
+      color: var(--accent2, #38bdf8);
+      font-weight: 700;
+    }
+    .board-pager button:disabled { opacity: 0.4; cursor: default; }
     .board-post {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.08);
@@ -1617,6 +1643,7 @@
 
     trashToggleBtn.addEventListener("click", () => {
       viewMode = viewMode === "trash" ? "board" : "trash";
+      currentPage = 1;
       updateTrashToggleLabel();
       writeForm.style.display = (lastIsAdmin && viewMode === "board") ? "flex" : "none";
       renderPostList(lastSnapshotDocs, lastIsAdmin);
@@ -1846,6 +1873,44 @@
       }
     }
 
+    const POSTS_PER_PAGE = 10;
+    let currentPage = 1;
+    let pagedTargetId = null;
+    const pagerEl = document.createElement("nav");
+    pagerEl.className = "board-pager";
+    pagerEl.setAttribute("aria-label", "게시판 페이지");
+    postsEl.insertAdjacentElement("afterend", pagerEl);
+
+    function goToPage(page) {
+      currentPage = page;
+      renderPostList(lastSnapshotDocs, lastIsAdmin);
+      postsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderPager(totalPages) {
+      pagerEl.innerHTML = "";
+      if (totalPages <= 1) return;
+      const addBtn = (label, page, opts = {}) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        if (opts.disabled) b.disabled = true;
+        if (opts.current) {
+          b.classList.add("is-current");
+          b.setAttribute("aria-current", "page");
+        }
+        if (!opts.disabled && !opts.current) b.addEventListener("click", () => goToPage(page));
+        pagerEl.appendChild(b);
+      };
+      const groupStart = Math.floor((currentPage - 1) / 10) * 10 + 1;
+      const groupEnd = Math.min(groupStart + 9, totalPages);
+      addBtn("«", 1, { disabled: currentPage === 1 });
+      addBtn("‹", currentPage - 1, { disabled: currentPage === 1 });
+      for (let i = groupStart; i <= groupEnd; i++) addBtn(String(i), i, { current: i === currentPage });
+      addBtn("›", currentPage + 1, { disabled: currentPage === totalPages });
+      addBtn("»", totalPages, { disabled: currentPage === totalPages });
+    }
+
     function renderPostList(docs, isAdmin) {
       const targetPostId = getTargetPostId();
       const filtered = (docs || []).filter((docSnap) => {
@@ -1856,12 +1921,24 @@
       if (filtered.length === 0) {
         const emptyMsg = viewMode === "trash" ? t("board_trash_empty") : t("board_empty_posts");
         postsEl.innerHTML = `<p class="board-empty">${emptyMsg}</p>`;
+        renderPager(0);
         return;
       }
+
+      const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
+      if (targetPostId && targetPostId !== pagedTargetId) {
+        const idx = filtered.findIndex((d) => d.id === targetPostId);
+        if (idx >= 0) currentPage = Math.floor(idx / POSTS_PER_PAGE) + 1;
+        pagedTargetId = targetPostId;
+      }
+      currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+      const pageDocs = filtered.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
+      renderPager(totalPages);
+
       postsEl.innerHTML = "";
       let highlightedEl = null;
 
-      filtered.forEach((docSnap) => {
+      pageDocs.forEach((docSnap) => {
         const post = docSnap.data();
         const date = post.createdAt && post.createdAt.toDate
           ? post.createdAt.toDate().toLocaleString("ko-KR")
