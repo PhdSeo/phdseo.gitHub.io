@@ -28,6 +28,7 @@
     <path d="M436 150 L280 366"/>
   </g>
   <g fill="#ffffff">
+    <circle cx="400" cy="118" r="14"/>
     <circle cx="124" cy="404" r="8" opacity="0.85"/>
   </g>
 </svg>
