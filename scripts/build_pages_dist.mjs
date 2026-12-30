@@ -31,6 +31,10 @@ function copyAndTransform(srcDir, dstDir) {
 
     if (TEXT_EXTS.has(ext)) {
       let content = fs.readFileSync(srcFile, "utf8");
+      content = content.replace(
+        /<!-- LEGACY_REDIRECT_FALLBACK_START -->[\s\S]*?<!-- LEGACY_REDIRECT_FALLBACK_END -->\s*/g,
+        ""
+      );
       content = content.replaceAll(OLD_URL, NEW_URL);
       if (srcFile === path.join(ROOT, "index.html")) {
         content = content.replace(

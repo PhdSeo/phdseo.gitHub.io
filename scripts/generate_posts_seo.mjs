@@ -129,6 +129,9 @@ function buildPostHtml(post) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${pageUrl}">
+  <!-- LEGACY_REDIRECT_FALLBACK_START -->
+  <meta http-equiv="refresh" content="0;url=${pageUrl}">
+  <!-- LEGACY_REDIRECT_FALLBACK_END -->
   <script>
     if (window.location.hostname === "phdseo.github.io") {
       window.location.replace(
@@ -255,6 +258,9 @@ function buildPostsIndexHtml(posts) {
   <meta name="description" content="Dr.S(서성웅) AX 게시판의 전체 게시글 목록입니다. AX-GRC, AI 전략, 멀티 에이전트 오케스트레이션 및 하네스 엔지니어링 글을 확인할 수 있습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${PRIMARY_URL}/posts/">
+  <!-- LEGACY_REDIRECT_FALLBACK_START -->
+  <meta http-equiv="refresh" content="0;url=${PRIMARY_URL}/posts/">
+  <!-- LEGACY_REDIRECT_FALLBACK_END -->
   <script>
     if (window.location.hostname === "phdseo.github.io") {
       window.location.replace(
