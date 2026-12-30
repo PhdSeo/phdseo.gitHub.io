@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SITE_URL = "https://phdseo.github.io";
+const PRIMARY_URL = "https://dr-s.pages.dev";
 const PROJECT_ID = "dr-s-11bd7";
 const COLLECTION = "posts";
 const POSTS_DIR = path.resolve("posts");
@@ -88,7 +89,7 @@ function buildDescription(content = "") {
 }
 
 function buildPostHtml(post) {
-  const pageUrl = `${SITE_URL}/posts/${encodeURIComponent(post.id)}.html`;
+  const pageUrl = `${PRIMARY_URL}/posts/${encodeURIComponent(post.id)}.html`;
   const title = post.title || "AX 게시판 글";
   const description = buildDescription(post.content);
   const publishedIso = post.createdAt || new Date().toISOString();
@@ -105,12 +106,12 @@ function buildPostHtml(post) {
     author: {
       "@type": "Person",
       name: "Dr.S",
-      url: `${SITE_URL}/`
+      url: `${PRIMARY_URL}/`
     },
     publisher: {
       "@type": "Person",
       name: "Dr.S",
-      url: `${SITE_URL}/`
+      url: `${PRIMARY_URL}/`
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -128,6 +129,13 @@ function buildPostHtml(post) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${pageUrl}">
+  <script>
+    if (window.location.hostname === "phdseo.github.io") {
+      window.location.replace(
+        "${PRIMARY_URL}" + window.location.pathname + window.location.search + window.location.hash
+      );
+    }
+  </script>
   <meta property="og:site_name" content="Dr.S">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${pageUrl}">
@@ -200,14 +208,14 @@ function buildPostHtml(post) {
 </head>
 <body>
   <main class="container">
-    <a class="back-link" href="${SITE_URL}/#board">← Dr.S AX 게시판 전체 보기</a>
+    <a class="back-link" href="${PRIMARY_URL}/#board">← Dr.S AX 게시판 전체 보기</a>
     <article>
       <h1>${escapeHtml(title)}</h1>
       <div class="meta">Dr.S · ${escapeHtml(publishedDate)}</div>
       <div class="content">${escapeHtml(post.content || "")}</div>
       <div class="board-engagement" data-board-engagement data-post-id="${escapeHtml(post.id)}" data-track-view="true"></div>
       <div class="cta-box">
-        <a href="${SITE_URL}/?post=${encodeURIComponent(post.id)}#board">원본 게시판에서 첨부파일 및 전체 보기 →</a>
+        <a href="${PRIMARY_URL}/?post=${encodeURIComponent(post.id)}#board">원본 게시판에서 첨부파일 및 전체 보기 →</a>
       </div>
     </article>
   </main>
@@ -246,10 +254,17 @@ function buildPostsIndexHtml(posts) {
   <title>Dr.S AX 게시판 글 목록 | 서성웅 · AX-GRC</title>
   <meta name="description" content="Dr.S(서성웅) AX 게시판의 전체 게시글 목록입니다. AX-GRC, AI 전략, 멀티 에이전트 오케스트레이션 및 하네스 엔지니어링 글을 확인할 수 있습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <link rel="canonical" href="${SITE_URL}/posts/">
+  <link rel="canonical" href="${PRIMARY_URL}/posts/">
+  <script>
+    if (window.location.hostname === "phdseo.github.io") {
+      window.location.replace(
+        "${PRIMARY_URL}" + window.location.pathname + window.location.search + window.location.hash
+      );
+    }
+  </script>
   <meta property="og:site_name" content="Dr.S">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${SITE_URL}/posts/">
+  <meta property="og:url" content="${PRIMARY_URL}/posts/">
   <meta property="og:title" content="Dr.S AX 게시판 글 목록 | 서성웅 · AX-GRC">
   <meta property="og:description" content="Dr.S(서성웅) AX 게시판의 전체 게시글 목록입니다.">
   <meta property="og:locale" content="ko_KR">
@@ -322,7 +337,7 @@ function buildPostsIndexHtml(posts) {
 </head>
 <body>
   <main class="container">
-    <a class="back-link" href="${SITE_URL}/">← Dr.S 홈으로 돌아가기</a>
+    <a class="back-link" href="${PRIMARY_URL}/">← Dr.S 홈으로 돌아가기</a>
     <h1>Dr.S AX 게시판 글 목록</h1>
     <p class="lead">Dr.S(서성웅)의 AX-GRC 및 AI 전략 아카이브</p>
 ${listItems}

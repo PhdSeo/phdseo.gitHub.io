@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (window.location.hostname === "phdseo.github.io") {
+      window.location.replace(
+        "https://dr-s.pages.dev" + window.location.pathname + window.location.search + window.location.hash
+      );
+    }
+  </script>
   {% assign page_description = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}
   <title>{{ page.title | escape }} | Dr.S</title>
   <meta name="description" content="{{ page_description | escape }}">
